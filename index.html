@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Games Portal</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="tech-bg"></div>
+    
+    <div class="container">
+        <h1>Tech Games Portal</h1>
+        <p class="subtitle">Jogos para desenvolvedores e entusiastas de tecnologia</p>
+        
+        <div class="games-grid">
+            <a href="velha.html" class="game-card">
+                <img src="images/velha.png" alt="Jogo da Velha">
+                <h2>Code vs Bug</h2>
+                <p>O clássico jogo da velha com temática de programação</p>
+            </a>
+            
+            <a href="forca.html" class="game-card">
+                <img src="images/forca.png" alt="Jogo da Forca">
+                <h2>Debug Challenge</h2>
+                <p>Encontre os bugs no código antes que seja tarde!</p>
+            </a>
+            
+            <a href="flappy.html" class="game-card">
+                <img src="images/flappy.png" alt="Flappy Bird">
+                <h2>Flappy Dev</h2>
+                <p>Desvie dos bugs e colete pontos de commit</p>
+            </a>
+            
+            <a href="palavra.html" class="game-card">
+                <img src="images/scrumble.png" alt="Troca Palavra">
+                <h2>Code Scramble</h2>
+                <p>Monte os comandos corretos para vencer</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Efeito de partículas para fundo tecnológico
+        document.addEventListener('DOMContentLoaded', () => {
+            const techBg = document.querySelector('.tech-bg');
+            const colors = ['rgba(0, 168, 255, 0.3)', 'rgba(156, 39, 176, 0.3)', 'rgba(0, 255, 157, 0.3)'];
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = `${Math.random() * 5 + 1}px`;
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                particle.style.opacity = Math.random();
+                particle.style.animation = `float ${Math.random() * 10 + 5}s infinite ease-in-out`;
+                
+                techBg.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>

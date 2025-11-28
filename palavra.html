@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo TI - Troca Palavra</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --background-color: rgba(248, 249, 250, 0.85);
+            --card-color: rgba(255, 255, 255, 0.9);
+            --text-color: #333333;
+            --input-border: #ced4da;
+        }
+
+        /* Container do vídeo de fundo - Versão melhorada */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            filter: brightness(0.7); /* Vídeo mais claro */
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: var(--text-color);
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            background-color: var(--background-color);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-top: 0;
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .movie-list {
+            background-color: var(--card-color);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .movie-list:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.05);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 15px 0;
+            padding-left: 10px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        input {
+            padding: 12px 15px;
+            width: 250px;
+            border: 2px solid var(--input-border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+            background-color: white;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #2980b9, var(--primary-color));
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        strong {
+            color: var(--accent-color);
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 3px;
+            background-color: rgba(231, 76, 60, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .content-wrapper {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .movie-list {
+                padding: 15px;
+            }
+            
+            input {
+                width: 100%;
+            }
+            
+            /* Ajuste adicional para mobile */
+            .video-background video {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="images/video.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos HTML5.
+        </video>
+    </div>
+
+    <div class="content-wrapper">
+        <h1>Jogo Troca Palavras TI 🖥️</h1>
+        <h3>Troque os Termos Tecnológicos abaixo</h3>
+        
+        <div class="movie-list">
+            <p>O sistema operacional <strong>Windows</strong></p>
+            <p>A linguagem de programação <strong>Python</strong></p>
+            <p>O protocolo de internet <strong>HTTP</strong></p>
+            <p>O banco de dados <strong>MySQL</strong></p>
+            <p>O framework <strong>React</strong></p>
+        </div>
+
+        <div class="container">
+            <input type="text" id="palavra" placeholder="Digite um termo de TI..."> 
+            <br><br>
+            <button onclick="TrocarPalavra()">Substituir Termos</button>
+        </div>
+    </div>
+
+    <script>
+        function TrocarPalavra() {
+            var palavraDigitada = document.getElementById("palavra").value;
+            
+            if (palavraDigitada.trim() === "") {
+                alert("Por favor, digite um termo de TI!");
+                return;
+            }
+            
+            var termos = document.getElementsByTagName("strong");
+
+            for(i = 0; i < termos.length; i++) {
+                termos[i].innerHTML = palavraDigitada;
+            }
+        }
+    </script>
+</body>
+</html>

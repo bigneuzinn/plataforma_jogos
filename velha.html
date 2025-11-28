@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha Tech </title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/velha.css">
+    <script src="js/jscript.js" defer></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">VELHA TECH: <span class="tech-text">CÓDIGO VS BUG</span></h1>
+            <div class="subtitle">
+                <span class="player-x">PROGRAMADOR <span class="symbol"><img src="images/codigo.png" alt="Code" class="symbol"></span></span> 
+                vs 
+                <span class="player-o">BUG <span class="symbol"><img src="images/bug.png" alt="Bug" class="symbol"></span></span>
+            </div>
+            <div class="current-player">
+                <span id="currentPlayer">VEZ DO: PROGRAMADOR</span>
+            </div>
+        </header>
+
+        <main class="game-container">
+            <div id="jogo">
+                <!-- Tabuleiro será gerado dinamicamente via JavaScript -->
+            </div>
+
+            <div class="game-controls">
+                <div id="resultado">
+                    <p id="resposta">ESCOLHA UMA CASA PARA COMEÇAR</p>
+                </div>
+                
+                <div class="scoreboard">
+                    <div class="score x-score">
+                        <span class="score-label">PROGRAMADOR:</span>
+                        <span id="xis" class="score-value">0</span>
+                    </div>
+                    <div class="score ties">
+                        <span class="score-label">EMPATES:</span>
+                        <span id="velha" class="score-value">0</span>
+                    </div>
+                    <div class="score o-score">
+                        <span class="score-label">BUG:</span>
+                        <span id="bola" class="score-value">0</span>
+                    </div>
+                </div>
+
+                <button id="btnNovo" class="btn-new-game">
+                    <span class="btn-icon">↻</span>
+                    <span class="btn-text">NOVO JOGO</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>Desenvolvido com ♥ para desenvolvedores</p>
+    </footer>
+</body>
+</html>
